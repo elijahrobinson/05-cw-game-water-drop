@@ -27,9 +27,10 @@ Fonts:
 body {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     min-height: 100vh;
-    background-color: #f0f0f0;
+    padding: 24px 12px;
+    background-color: #f5f8fa;
     font-family: Arial, sans-serif;
 }
 
@@ -38,13 +39,21 @@ body {
     flex-direction: column;
     align-items: center;
     gap: 20px;
+    width: min(800px, 100%);
+}
+
+.brand-logo {
+    display: block;
+    width: min(240px, 70vw);
+    height: auto;
 }
 
 .score-panel {
     display: flex;
-    justify-content: space-between;  /* Space between score and button */
+    justify-content: space-between;
     align-items: center;
-    width: 800px;
+    gap: 16px;
+    width: 100%;
     padding: 10px;
     background-color: #fff;
     border-radius: 8px;
@@ -58,19 +67,30 @@ body {
 }
 
 #game-container {
-    width: 800px;
+    width: 100%;
     height: 600px;
-    background-color: #e6f7ff;
-    border: 2px solid #333;
+    background-color: #dff3ff;
+    border: 2px solid #2E9DF7;
     border-radius: 8px;
     position: relative;
     overflow: hidden;
+    touch-action: none;
+}
+
+#game-container:focus-visible {
+    outline: 3px solid #131313;
+    outline-offset: 3px;
 }
 
 
-#start-btn {
+.game-controls {
+    display: flex;
+    gap: 8px;
+}
+
+button {
     padding: 8px 16px;
-    background-color: #4CAF50;
+    background-color: #2E9DF7;
     color: white;
     border: none;
     border-radius: 4px;
@@ -78,51 +98,107 @@ body {
     font-size: 16px;
 }
 
-#start-btn:hover {
-    background-color: #45a049;
+button:hover:not(:disabled) {
+    background-color: #1678c5;
+}
+
+button:focus-visible {
+    outline: 3px solid #131313;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+#reset-btn {
+    background-color: #555;
+}
+
+#reset-btn:hover {
+    background-color: #333;
 }
 
 .score {
-    flex: 0 1 auto;  /* Don't grow, can shrink, auto basis */
+    flex: 0 1 auto;
     font-size: 24px;
     font-weight: bold;
 }
 
 .water-drop {
     position: absolute;
-    width: 60px;  /* increased from 40px */
-    height: 60px; /* increased from 40px */
-    background-color: #0099ff;
+    top: -50px;
+    display: block;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 0;
+    background-color: #2E9DF7;
     border-radius: 50%;
     animation: dropFall linear forwards;
-    transform-origin: center;
-    cursor: pointer;
-    padding: 15px;  /* Add padding for larger click area */
-    margin: -15px;  /* Offset padding to maintain visual size */
-    transition: transform 0.1s ease;  /* Smooth hover effect */
-}
-
-.water-drop:hover {
-    transform: scale(1.1);  /* Slight grow effect on hover */
+    pointer-events: none;
+    box-shadow: inset -6px -6px 0 rgba(0, 0, 0, 0.12);
 }
 
 .bad-drop {
-    background-color: #ff4444;
+    background-color: #F5402C;
+}
+
+#bucket {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    width: 112px;
+    height: 58px;
+    transform: translateX(-50%);
+    border: 5px solid #2E9DF7;
+    border-top: 8px solid #FFC907;
+    border-radius: 0 0 16px 16px;
+    background: linear-gradient(to bottom, #8BD1CB, #dff3ff);
+    box-shadow: 0 5px 0 rgba(19, 19, 19, 0.14);
+    pointer-events: none;
 }
 
 .game-title {
     color: #131313;
     font-size: 48px;
     margin-top: 0;
-    margin-bottom: 5px;  /* reduced from 20px */
+    margin-bottom: 5px;
     text-align: center;
 }
 
 .game-tagline {
     color: #666;
     font-size: 18px;
-    margin-bottom: 20px;
+    margin-bottom: 0;
     text-align: center;
+}
+
+.game-instructions,
+#game-message {
+    color: #333;
+    text-align: center;
+    line-height: 1.5;
+}
+
+#game-message {
+    min-height: 1.5em;
+    font-weight: bold;
+}
+
+#confetti-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.confetti-piece {
+    position: absolute;
+    top: -12px;
+    width: 9px;
+    height: 14px;
+    animation: confettiFall 2.4s ease-in forwards;
 }
 
 @keyframes dropFall {
@@ -130,16 +206,48 @@ body {
         transform: translateY(-20px);
     }
     to {
-        transform: translateY(600px);
+        transform: translateY(620px);
     }
 }
 
-@media (max-width: 850px) {
-    .game-wrapper, .score-panel, #game-container {
-        width: 95vw;
+@keyframes confettiFall {
+    to {
+        transform: translateY(650px) rotate(720deg);
+    }
+}
+
+@media (max-width: 560px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .score-panel {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .game-controls {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .game-title {
+        font-size: 40px;
+    }
+
+    .game-instructions {
+        font-size: 14px;
     }
     
     #game-container {
-        height: 70vh;
+        height: min(65vh, 600px);
+        min-height: 360px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .water-drop,
+    .confetti-piece {
+        animation-duration: 0.01ms !important;
     }
 }
